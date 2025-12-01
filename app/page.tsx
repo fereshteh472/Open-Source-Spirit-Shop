@@ -1,13 +1,29 @@
 import { fetchPotions } from "@/lib/github";
+import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card";
+import { PotionType } from "@/utils/constants";
 
 export default async function Home() {
-  const data = await fetchPotions();
+  const potions = await fetchPotions();
   return (
     <main className="container mx-auto px-4 py-2">
       <div className="max-w-3xl mx-auto text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-linear-to-r from-magic-light-purple via-magic-purple to-magic-pink">Open Source Spirit Shop</h1>
         <p className="text-lg text-foreground/80">Discover magical potions brewed from the powers of popular open-source tools</p>
-        {JSON.stringify(data, null, 2)}
+      </div>
+      <div className="mt-8">
+        {potions.map(({ full_name, name, description, topics }: PotionType, index: number) => (
+          <Card className="" key={`${full_name}-${index}`}>
+            <CardHeader>{name}</CardHeader>
+            <CardContent>{description}</CardContent>
+            <CardFooter>
+              <div className="flex items-center gap-2">
+                {topics.map((topics, index) => (
+                  <span key={index}>{topics}</span>
+                ))}
+              </div>
+            </CardFooter>
+          </Card>
+        ))}
       </div>
     </main>
     

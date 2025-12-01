@@ -1,3 +1,4 @@
+import { GithubRepo } from "@/types/github";
 import { FlameIcon, SnowflakeIcon, SparklesIcon, ZapIcon } from "lucide-react";
 
 export const MAGICAL_TYPES = [
@@ -26,3 +27,10 @@ export const MAGICAL_TYPES = [
         icon: <SparklesIcon className="text-magic-purple"/>
     },
 ];
+
+export type MagicalType = "fire" | "ice" | "electric" | "alt";
+
+export interface PotionType extends GithubRepo {
+    potionsEffect: string;
+    magicalType: MagicalType;
+};

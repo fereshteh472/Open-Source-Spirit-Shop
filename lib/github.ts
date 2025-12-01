@@ -16,7 +16,7 @@ const transformRepoToPotions = (repo: GithubRepo, index: number) => {
         ...repo,
         topics: repo.topics.slice(0, 3),
         potionEffext: POTION_EFFECT[index % POTION_EFFECT.length],
-        magicalType: MAGICAL_TYPES[index % POTION_EFFECT.length],
+        magicalType: MAGICAL_TYPES[index % MAGICAL_TYPES.length].id,
     };
 };
 
@@ -35,7 +35,7 @@ export async function fetchPotions() {
 
   try {
     const response = await fetch(url, {
-        headers,
+        headers, cache: "force-cache"
     });
     if (!response.ok) {
       throw new Error(`Failed to fetch potions`);
