@@ -15,7 +15,7 @@ const transformRepoToPotions = (repo: GithubRepo, index: number) => {
     return {
         ...repo,
         topics: repo.topics.slice(0, 3),
-        potionEffext: POTION_EFFECT[index % POTION_EFFECT.length],
+        potionEffect: POTION_EFFECT[index % POTION_EFFECT.length],
         magicalType: MAGICAL_TYPES[index % MAGICAL_TYPES.length].id,
     };
 };

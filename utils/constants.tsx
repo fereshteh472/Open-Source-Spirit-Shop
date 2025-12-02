@@ -1,4 +1,3 @@
-import { GithubRepo } from "@/types/github";
 import { FlameIcon, SnowflakeIcon, SparklesIcon, ZapIcon } from "lucide-react";
 
 export const MAGICAL_TYPES = [
@@ -28,9 +27,11 @@ export const MAGICAL_TYPES = [
     },
 ];
 
-export type MagicalType = "fire" | "ice" | "electric" | "alt";
-
-export interface PotionType extends GithubRepo {
-    potionsEffect: string;
-    magicalType: MagicalType;
+export const formatNumber = (num: number): string => {
+    if (num >= 1000000) {
+        return `${(num / 1000000).toFixed(1)}M`;
+    } else if (num >= 1000) {
+        return `${(num / 1000).toFixed(0)}K`;
+    }
+    return num.toString();
 };
