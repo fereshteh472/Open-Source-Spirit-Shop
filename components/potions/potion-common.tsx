@@ -2,7 +2,6 @@ import { cn } from "@/lib/utils";
 import { formatNumber } from "@/utils/constants";
 import { Package2Icon, StarIcon } from "lucide-react";
 import Image from "next/image";
-import { title } from "process";
 
 interface PotionHeaderType {
     name: string;
