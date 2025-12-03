@@ -177,10 +177,7 @@
       rgba(94, 34, 180, 0.2) 0%,
       transparent 45%
     );
-    P,
-    h2 {
-      @apply text-purple-100/70;
-    }
+    
   }
   
 }
